@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://lb55odaengi8"]
+
+[ext_resource type="Texture2D" uid="uid://c2p6y2r20vysb" path="res://textures/Dudes/Spritesheet.png" id="1_y2ehx"]
+[ext_resource type="Script" uid="uid://bdh3pknwchme1" path="res://Dudes/Player/animated_sprite_3d.gd" id="2_0q2mr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvd00"]
+atlas = ExtResource("1_y2ehx")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb3xl"]
+atlas = ExtResource("1_y2ehx")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnl5l"]
+atlas = ExtResource("1_y2ehx")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoh1d"]
+atlas = ExtResource("1_y2ehx")
+region = Rect2(0, 500, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo6xe"]
+atlas = ExtResource("1_y2ehx")
+region = Rect2(500, 500, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x0cbc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvd00")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb3xl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnl5l")
+}],
+"loop": true,
+"name": &"walk_forw",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoh1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo6xe")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 5.0
+}]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" unique_id=60064982]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_x0cbc")
+script = ExtResource("2_0q2mr")

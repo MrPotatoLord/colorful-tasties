@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://bd6iy2lp3cbef"]
+
+[ext_resource type="PackedScene" uid="uid://jqkm4d8vfnd4" path="res://Environments/template_ocean.tscn" id="1_cjud2"]
+[ext_resource type="Script" uid="uid://nsk3g1mwknov" path="res://GenericScenes/Battle/combat.gd" id="1_odkq0"]
+[ext_resource type="Texture2D" uid="uid://c1363ei0t5irh" path="res://textures/Overworld/Common/grass.png" id="2_c1njc"]
+[ext_resource type="Material" uid="uid://33x3wg7rn7ol" path="res://GenericScenes/Overworld/sea_material.tres" id="3_fun6k"]
+[ext_resource type="PackedScene" uid="uid://c4hf6rk6rdufy" path="res://textures/GenericModels/table.blend" id="4_npypr"]
+[ext_resource type="Texture2D" uid="uid://44i6boeyd2jy" path="res://textures/Dudes/turtle.png" id="5_5p183"]
+[ext_resource type="PackedScene" uid="uid://lb55odaengi8" path="res://Dudes/Player/player_sprite.tscn" id="6_0fumf"]
+[ext_resource type="PackedScene" uid="uid://spdusvypm6pm" path="res://GenericScenes/Battle/battle_button.tscn" id="7_0fumf"]
+[ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/CombatButtons.png" id="8_gpbr6"]
+[ext_resource type="Texture2D" uid="uid://jmynnalrmb3y" path="res://textures/GenericModels/combat_side.png" id="9_jpepm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4akrv"]
+albedo_texture = ExtResource("2_c1njc")
+metallic = 0.89
+metallic_specular = 0.48
+uv1_scale = Vector3(0.13, 0.13, 0.13)
+uv1_triplanar = true
+grow_amount = 0.478
+point_size = 123.6
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c1njc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_c1njc")
+
+[sub_resource type="Environment" id="Environment_4akrv"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.5441115, 0.5438735, 0.60244775, 1)
+fog_density = 1.0
+fog_depth_curve = 0.7845796
+fog_depth_end = 66.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5p183"]
+material = ExtResource("3_fun6k")
+size = Vector2(128.775, 145.44)
+subdivide_width = 71
+subdivide_depth = 22
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odkq0"]
+resource_local_to_scene = true
+atlas = ExtResource("8_gpbr6")
+region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h4yj"]
+resource_local_to_scene = true
+atlas = ExtResource("8_gpbr6")
+region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6sv8"]
+resource_local_to_scene = true
+atlas = ExtResource("8_gpbr6")
+region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmv0h"]
+resource_local_to_scene = true
+atlas = ExtResource("8_gpbr6")
+region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
+
+[node name="Combat" type="Node3D" unique_id=1443517300]
+script = ExtResource("1_odkq0")
+
+[node name="GPUParticles3D" parent="." unique_id=2121644447 instance=ExtResource("1_cjud2")]
+transform = Transform3D(0.9028856, -0.276322, 0.3293078, -2.4195504e-08, 0.7660444, 0.6427875, -0.42988086, -0.58036363, 0.69165045, -38.349968, 0, -32.049072)
+visibility_aabb = AABB(-1.225, -19.995, -17.255, 48.935, -29.37, 72.09)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1199447536]
+use_collision = true
+size = Vector3(7.89, 5.02, 9.95)
+material = SubResource("StandardMaterial3D_4akrv")
+
+[node name="Environment" type="Node3D" parent="." unique_id=983097250]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=213809501]
+environment = SubResource("Environment_4akrv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1298819076]
+transform = Transform3D(-0.6052245, -0.68940383, 0.3980274, 3.7155615e-08, 0.49999997, 0.8660255, -0.7960549, 0.5241397, -0.30261213, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=872114505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5439644, 0)
+mesh = SubResource("PlaneMesh_5p183")
+
+[node name="table" parent="." unique_id=1586281991 instance=ExtResource("4_npypr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.775986, 0)
+
+[node name="Enemy" type="Sprite3D" parent="." unique_id=1794946421]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.003307581, 3.51, -3.4952796)
+billboard = 1
+texture = ExtResource("5_5p183")
+
+[node name="Player" parent="." unique_id=60064982 instance=ExtResource("6_0fumf")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.003307581, 3.51, 3.3388956)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=932132198]
+transform = Transform3D(0.84435004, -0.3752377, 0.3824523, 0, 0.71380734, 0.7003422, -0.53579205, -0.59133387, 0.6027033, 1.9793144, 6.0156455, 3.9731593)
+
+[node name="BattleButtonTimer" type="Timer" parent="." unique_id=452808088]
+wait_time = 0.2
+autostart = true
+
+[node name="Attack" parent="." unique_id=216307884 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+visible = false
+anchors_preset = -1
+anchor_left = 0.41900003
+anchor_top = 0.007
+anchor_right = 0.619
+anchor_bottom = 0.252
+offset_left = -0.4800415
+offset_top = 0.43999958
+offset_right = -0.47998047
+offset_bottom = -0.16000366
+focus_neighbor_top = NodePath("../Run")
+focus_neighbor_bottom = NodePath("../Cast")
+texture_normal = SubResource("AtlasTexture_odkq0")
+timer = NodePath("../BattleButtonTimer")
+
+[node name="Cast" parent="." unique_id=903189435 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+visible = false
+anchors_preset = -1
+anchor_left = 0.55600005
+anchor_top = 0.24400002
+anchor_right = 0.75600004
+anchor_bottom = 0.48800004
+offset_left = 0.4798584
+offset_top = -0.52001953
+offset_right = 0.47998047
+offset_bottom = -0.040039063
+focus_neighbor_top = NodePath("../Attack")
+focus_neighbor_bottom = NodePath("../Item")
+texture_normal = SubResource("AtlasTexture_4h4yj")
+action = 1
+timer = NodePath("../BattleButtonTimer")
+
+[node name="Item" parent="." unique_id=1463515226 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+visible = false
+anchors_preset = -1
+anchor_left = 0.58000004
+anchor_top = 0.5
+anchor_right = 0.78000003
+anchor_bottom = 0.73600006
+offset_left = -0.60009766
+offset_top = -9.0
+offset_right = -0.60009766
+offset_bottom = 0.11993408
+focus_neighbor_top = NodePath("../Cast")
+focus_neighbor_bottom = NodePath("../Run")
+texture_normal = SubResource("AtlasTexture_r6sv8")
+action = 2
+timer = NodePath("../BattleButtonTimer")
+
+[node name="Run" parent="." unique_id=1167838480 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+visible = false
+anchors_preset = -1
+anchor_left = 0.48000002
+anchor_top = 0.734
+anchor_right = 0.68
+anchor_bottom = 0.97900003
+offset_left = 0.39996338
+offset_top = 0.27996826
+offset_right = 0.4000244
+offset_bottom = -0.32006836
+focus_neighbor_top = NodePath("../Item")
+focus_neighbor_bottom = NodePath("../Attack")
+texture_normal = SubResource("AtlasTexture_qmv0h")
+action = 3
+timer = NodePath("../BattleButtonTimer")
+
+[node name="RightButton" type="TextureButton" parent="." unique_id=122717818]
+visible = false
+anchors_preset = -1
+anchor_left = 0.794
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_jpepm")
+stretch_mode = 0
+
+[node name="LeftButton" type="TextureButton" parent="." unique_id=301921486]
+visible = false
+anchors_preset = -1
+anchor_right = 0.20500001
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -0.08013916
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_jpepm")
+stretch_mode = 0
+flip_h = true
+flip_v = true
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="Run" to="." method="_on_run_pressed"]
+[connection signal="mouse_entered" from="RightButton" to="." method="_on_right_button_mouse_entered"]
+[connection signal="mouse_entered" from="LeftButton" to="." method="_on_left_button_mouse_entered"]

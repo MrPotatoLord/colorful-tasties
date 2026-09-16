@@ -13,13 +13,14 @@ config_version=5
 config/name="Colorful Tasties"
 run/main_scene="uid://cm3h8d5lckv5h"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-run/max_fps=144
+run/max_fps=120
 config/icon="uid://44i6boeyd2jy"
 
 [autoload]
 
 Dialogic="*uid://ds2q0uclmolvu"
 GM="*uid://ct3i18xu05daf"
+AirHManager="*uid://dprbk3w4k3uhe"
 
 [debug]
 

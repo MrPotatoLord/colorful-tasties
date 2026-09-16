@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://ccv4te7pvu5bx"]
 
-[ext_resource type="FontFile" uid="uid://c3qxcb2ge7vh5" path="res://textures/bahnschrift.ttf" id="1_aom26"]
+[ext_resource type="FontFile" uid="uid://c3qxcb2ge7vh5" path="res://textures/UI/bahnschrift.ttf" id="1_aom26"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_naq7j"]
 

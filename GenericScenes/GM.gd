@@ -1,5 +1,5 @@
 extends Node
-var Main : Node
+var Main : Main
 
 var is_talking := false
 var is_menus := false

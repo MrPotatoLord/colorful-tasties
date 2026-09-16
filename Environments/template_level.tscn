@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://bcosswl045agl"]
 
-[ext_resource type="Texture2D" uid="uid://c1363ei0t5irh" path="res://textures/grass.png" id="1_r7kk3"]
+[ext_resource type="Texture2D" uid="uid://c1363ei0t5irh" path="res://textures/Overworld/Common/grass.png" id="1_r7kk3"]
 [ext_resource type="PackedScene" uid="uid://coswhyjln7bry" path="res://Dudes/Player/player.tscn" id="2_a8qx8"]
 [ext_resource type="PackedScene" uid="uid://cswq3h88cl4vu" path="res://Dudes/turtle.tscn" id="3_a8qx8"]
 [ext_resource type="Material" uid="uid://33x3wg7rn7ol" path="res://GenericScenes/Overworld/sea_material.tres" id="3_rrn2u"]
-[ext_resource type="Script" uid="uid://b8gkdwlvq5s3q" path="res://GenericScenes/Battle/airh_fighter.gd" id="4_x0gcc"]
-[ext_resource type="PackedScene" uid="uid://v0w7vmg3dsfo" path="res://TempDelete/node.tscn" id="5_ni3xp"]
+[ext_resource type="PackedScene" uid="uid://cexoojyj7w11g" path="res://GenericScenes/Battle/encounter_container.tscn" id="5_gtfn0"]
 [ext_resource type="PackedScene" uid="uid://c4hf6rk6rdufy" path="res://textures/GenericModels/table.blend" id="5_x0gcc"]
+[ext_resource type="PackedScene" uid="uid://bd6iy2lp3cbef" path="res://GenericScenes/Battle/combat.tscn" id="6_of3s1"]
+[ext_resource type="Script" uid="uid://nnj54g06gaps" path="res://GenericScenes/Battle/encounter.gd" id="7_6ujg5"]
 [ext_resource type="PackedScene" uid="uid://crwvxgmc2w60b" path="res://textures/GenericModels/striker.blend" id="7_aex51"]
 [ext_resource type="PackedScene" uid="uid://d4hejqnitpe1c" path="res://textures/GenericModels/puck.blend" id="8_0lxpq"]
+[ext_resource type="Texture2D" uid="uid://44i6boeyd2jy" path="res://textures/Dudes/turtle.png" id="8_n7f1q"]
+[ext_resource type="Script" uid="uid://b07kgy3jr5fg1" path="res://GenericScenes/Battle/StatStuff/stat_handler.gd" id="9_plufq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
 albedo_texture = ExtResource("1_r7kk3")
@@ -37,13 +40,17 @@ background_mode = 2
 sky = SubResource("Sky_ig7tw")
 tonemap_mode = 2
 
-[sub_resource type="Resource" id="Resource_aex51"]
-script = ExtResource("4_x0gcc")
-metadata/_custom_type_script = "uid://b8gkdwlvq5s3q"
+[sub_resource type="Resource" id="Resource_heuww"]
+script = ExtResource("9_plufq")
+name = "John Turtle"
+metadata/_custom_type_script = "uid://b07kgy3jr5fg1"
 
-[sub_resource type="Resource" id="Resource_ni3xp"]
-script = ExtResource("4_x0gcc")
-metadata/_custom_type_script = "uid://b8gkdwlvq5s3q"
+[sub_resource type="Resource" id="Resource_qdju1"]
+script = ExtResource("7_6ujg5")
+sprite = ExtResource("8_n7f1q")
+stats = SubResource("Resource_heuww")
+level = ExtResource("6_of3s1")
+metadata/_custom_type_script = "uid://nnj54g06gaps"
 
 [node name="Level" type="Node3D" unique_id=1799492313]
 
@@ -78,17 +85,18 @@ transform = Transform3D(1, 0, 0, 0, 0.45518756, 0.8903956, 0, -0.8903956, 0.4551
 
 [node name="Turtle" parent="." unique_id=1363151261 instance=ExtResource("3_a8qx8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8692253, 1.096, -1.5889935)
-battle = SubResource("Resource_aex51")
 dialogue = "ggea
 - Yes
+	do AirHManager.start_string(\"test_turtle\")
 - No
 - Maybe"
 
-[node name="Node" parent="Turtle" unique_id=1803980454 instance=ExtResource("5_ni3xp")]
+[node name="EncounterContainer" parent="Turtle" unique_id=952479063 instance=ExtResource("5_gtfn0")]
+encounter_name = "test_turtle"
+encounter_res = SubResource("Resource_qdju1")
 
 [node name="Turtle2" parent="." unique_id=233200377 instance=ExtResource("3_a8qx8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.216833, 1.096, 2.387713)
-battle = SubResource("Resource_ni3xp")
 dialogue = "IM GONNA KILL YOU"
 
 [node name="table" parent="." unique_id=1586281991 instance=ExtResource("5_x0gcc")]

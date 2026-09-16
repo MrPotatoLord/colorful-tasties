@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cexoojyj7w11g"]
+
+[ext_resource type="Script" uid="uid://dj741550qsj1o" path="res://GenericScenes/Battle/encounter_container.gd" id="1_cfdpg"]
+
+[node name="EncounterContainer" type="Node" unique_id=952479063]
+script = ExtResource("1_cfdpg")

@@ -1,5 +1,10 @@
 extends Node
 
-func _ready() -> void:
-	print(get_parent())
-	print(owner)
+var count := 0
+
+
+		
+	
+
+func _ready():
+	return

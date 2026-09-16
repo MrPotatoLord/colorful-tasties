@@ -16,4 +16,5 @@ func _process(delta: float) -> void:
 
 
 func _on_menu_button_quit_pressed() -> void:
-	GM.Main.exit_game()
+	GM.Main.title_scene = load("res://Environments/UI/title.tscn")
+	GM.Main.to_title()
