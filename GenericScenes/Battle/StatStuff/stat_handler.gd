@@ -1,5 +1,6 @@
 class_name StatHandler extends Resource
 
+signal yup
 @export var name : String
 @export var base_hp : int = 30
 @export var base_atk : int = 5

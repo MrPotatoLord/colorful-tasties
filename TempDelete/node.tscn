@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://v0w7vmg3dsfo"]
 
 [ext_resource type="Script" uid="uid://bfamugifr8rbt" path="res://TempDelete/node.gd" id="1_pfwou"]
+[ext_resource type="Texture2D" uid="uid://dex2u6vgxj24r" path="res://Obama.png" id="2_ybagh"]
 
 [node name="Node" type="Node" unique_id=1803980454]
 script = ExtResource("1_pfwou")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1774539551]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("2_ybagh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2055389695]

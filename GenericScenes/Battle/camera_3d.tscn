@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bp58hrnsp6g2w"]
+
+[ext_resource type="Script" uid="uid://dsnr7nbm604dd" path="res://GenericScenes/Battle/camera_3d.gd" id="1_u03ga"]
+
+[node name="Camera3D" type="Camera3D" unique_id=742509821]
+transform = Transform3D(0.84435004, -0.3752377, 0.3824523, 0, 0.71380734, 0.7003422, -0.53579205, -0.59133387, 0.6027033, 0, 0, 0)
+script = ExtResource("1_u03ga")

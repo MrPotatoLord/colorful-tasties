@@ -1,0 +1,50 @@
+class_name Puck extends RigidBody3D
+
+
+signal destroyed
+signal scored
+enum States {FLIP, GLIDE}
+var state: States
+@onready var puck_node: Node3D = $puck
+var animation: AnimationPlayer
+var force: Vector3
+var flipfail: bool = true
+var frame: float:
+	get: return animation.current_animation_position
+
+func _ready() -> void:
+	freeze = true
+	animation = puck_node.get_node("AnimationPlayer")
+	if state == States.FLIP:
+		play("FlipOnTable")
+	else:
+		play("Idle")
+		glide()
+			
+	animation.animation_finished.connect(animation_finished)
+	body_entered.connect(collided)
+
+func _physics_process(delta: float) -> void:
+	return
+
+func play(x: String) -> void:
+	animation.play(x)
+	return
+
+func animation_finished(anim_name: String) -> void:
+	owner.end_player_attack()
+	if flipfail == true:
+		queue_free()
+		
+func glide() -> void:
+	play("Idle")
+	state = States.GLIDE
+	freeze = false
+	apply_central_impulse(force)
+	return
+
+func collided(body: Node3D):
+	if state == States.GLIDE and (body.is_in_group("enemy_puckhole") or body.is_in_group("puck")):
+		owner.damage_enemy()
+		queue_free()
+	print(body)

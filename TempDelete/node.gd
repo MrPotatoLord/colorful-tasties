@@ -7,4 +7,5 @@ var count := 0
 	
 
 func _ready():
-	return
+	var amz: Image = Image.load_from_file("res://textures/GenericModels/Combat/UI/ExcellentRatingTransparentGIF.gif")
+	

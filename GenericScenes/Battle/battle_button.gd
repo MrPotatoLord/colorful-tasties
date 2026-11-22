@@ -9,15 +9,14 @@ RUN
 
 @export var action : ButtonWhat
 @export var timer : Timer
-@onready var sprite : AtlasTexture = texture_normal
 
 func _ready() -> void:
 	timer.timeout.connect(_framechange)
-	sprite.region.position.y += action * 128
+	texture_normal.region.position.y += action * 128
 	
 
 func _framechange() -> void:
-	sprite.region.position.x = int(128 + sprite.region.position.x) % 384
+	texture_normal.region.position.x = int(128 + texture_normal.region.position.x) % 384
 	
 
 

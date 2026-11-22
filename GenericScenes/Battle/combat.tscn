@@ -4,12 +4,13 @@
 [ext_resource type="Script" uid="uid://nsk3g1mwknov" path="res://GenericScenes/Battle/combat.gd" id="1_odkq0"]
 [ext_resource type="Texture2D" uid="uid://c1363ei0t5irh" path="res://textures/Overworld/Common/grass.png" id="2_c1njc"]
 [ext_resource type="Material" uid="uid://33x3wg7rn7ol" path="res://GenericScenes/Overworld/sea_material.tres" id="3_fun6k"]
-[ext_resource type="PackedScene" uid="uid://c4hf6rk6rdufy" path="res://textures/GenericModels/table.blend" id="4_npypr"]
 [ext_resource type="Texture2D" uid="uid://44i6boeyd2jy" path="res://textures/Dudes/turtle.png" id="5_5p183"]
 [ext_resource type="PackedScene" uid="uid://lb55odaengi8" path="res://Dudes/Player/player_sprite.tscn" id="6_0fumf"]
 [ext_resource type="PackedScene" uid="uid://spdusvypm6pm" path="res://GenericScenes/Battle/battle_button.tscn" id="7_0fumf"]
-[ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/CombatButtons.png" id="8_gpbr6"]
-[ext_resource type="Texture2D" uid="uid://jmynnalrmb3y" path="res://textures/GenericModels/combat_side.png" id="9_jpepm"]
+[ext_resource type="PackedScene" uid="uid://d1n4d7ouehibi" path="res://GenericScenes/Battle/AirHockeyObjects/table.tscn" id="7_odkq0"]
+[ext_resource type="PackedScene" uid="uid://bp58hrnsp6g2w" path="res://GenericScenes/Battle/camera_3d.tscn" id="8_4h4yj"]
+[ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/Combat/CombatButtons.png" id="8_gpbr6"]
+[ext_resource type="Texture2D" uid="uid://jmynnalrmb3y" path="res://textures/GenericModels/Combat/combat_side.png" id="9_jpepm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4akrv"]
 albedo_texture = ExtResource("2_c1njc")
@@ -44,11 +45,6 @@ size = Vector2(128.775, 145.44)
 subdivide_width = 71
 subdivide_depth = 22
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_odkq0"]
-resource_local_to_scene = true
-atlas = ExtResource("8_gpbr6")
-region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_4h4yj"]
 resource_local_to_scene = true
 atlas = ExtResource("8_gpbr6")
@@ -60,6 +56,11 @@ atlas = ExtResource("8_gpbr6")
 region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qmv0h"]
+resource_local_to_scene = true
+atlas = ExtResource("8_gpbr6")
+region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asmm2"]
 resource_local_to_scene = true
 atlas = ExtResource("8_gpbr6")
 region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
@@ -89,9 +90,6 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5439644, 0)
 mesh = SubResource("PlaneMesh_5p183")
 
-[node name="table" parent="." unique_id=1586281991 instance=ExtResource("4_npypr")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.775986, 0)
-
 [node name="Enemy" type="Sprite3D" parent="." unique_id=1794946421]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.003307581, 3.51, -3.4952796)
 billboard = 1
@@ -100,15 +98,30 @@ texture = ExtResource("5_5p183")
 [node name="Player" parent="." unique_id=60064982 instance=ExtResource("6_0fumf")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.003307581, 3.51, 3.3388956)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=932132198]
-transform = Transform3D(0.84435004, -0.3752377, 0.3824523, 0, 0.71380734, 0.7003422, -0.53579205, -0.59133387, 0.6027033, 1.9793144, 6.0156455, 3.9731593)
+[node name="Table" parent="." unique_id=1754889193 instance=ExtResource("7_odkq0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3.7626362, 0)
+
+[node name="Marker3D" type="Marker3D" parent="Table" unique_id=497811976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.306, 0.034, 0)
+gizmo_extents = 0.92
+
+[node name="Camera3D" parent="." unique_id=742509821 instance=ExtResource("8_4h4yj")]
+transform = Transform3D(0.84435, -0.37523773, 0.38245222, 0, 0.7138073, 0.7003422, -0.535792, -0.5913339, 0.60270315, 1.9793144, 6.0156455, 3.9731593)
 
 [node name="BattleButtonTimer" type="Timer" parent="." unique_id=452808088]
 wait_time = 0.2
 autostart = true
 
-[node name="Attack" parent="." unique_id=216307884 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
-visible = false
+[node name="PlayerTurnButtons" type="Control" parent="." unique_id=1922222230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Attack" parent="PlayerTurnButtons" unique_id=216307884 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.41900003
 anchor_top = 0.007
@@ -116,15 +129,15 @@ anchor_right = 0.619
 anchor_bottom = 0.252
 offset_left = -0.4800415
 offset_top = 0.43999958
-offset_right = -0.47998047
-offset_bottom = -0.16000366
+offset_right = 90.52002
+offset_bottom = 54.640015
 focus_neighbor_top = NodePath("../Run")
 focus_neighbor_bottom = NodePath("../Cast")
-texture_normal = SubResource("AtlasTexture_odkq0")
-timer = NodePath("../BattleButtonTimer")
+texture_normal = SubResource("AtlasTexture_4h4yj")
+timer = NodePath("../../BattleButtonTimer")
 
-[node name="Cast" parent="." unique_id=903189435 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
-visible = false
+[node name="Cast" parent="PlayerTurnButtons" unique_id=903189435 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.55600005
 anchor_top = 0.24400002
@@ -132,16 +145,16 @@ anchor_right = 0.75600004
 anchor_bottom = 0.48800004
 offset_left = 0.4798584
 offset_top = -0.52001953
-offset_right = 0.47998047
-offset_bottom = -0.040039063
+offset_right = 91.47974
+offset_bottom = 53.71997
 focus_neighbor_top = NodePath("../Attack")
 focus_neighbor_bottom = NodePath("../Item")
-texture_normal = SubResource("AtlasTexture_4h4yj")
+texture_normal = SubResource("AtlasTexture_r6sv8")
 action = 1
-timer = NodePath("../BattleButtonTimer")
+timer = NodePath("../../BattleButtonTimer")
 
-[node name="Item" parent="." unique_id=1463515226 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
-visible = false
+[node name="Item" parent="PlayerTurnButtons" unique_id=1463515226 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.58000004
 anchor_top = 0.5
@@ -149,16 +162,16 @@ anchor_right = 0.78000003
 anchor_bottom = 0.73600006
 offset_left = -0.60009766
 offset_top = -9.0
-offset_right = -0.60009766
-offset_bottom = 0.11993408
+offset_right = 90.3999
+offset_bottom = 45.559998
 focus_neighbor_top = NodePath("../Cast")
 focus_neighbor_bottom = NodePath("../Run")
-texture_normal = SubResource("AtlasTexture_r6sv8")
+texture_normal = SubResource("AtlasTexture_qmv0h")
 action = 2
-timer = NodePath("../BattleButtonTimer")
+timer = NodePath("../../BattleButtonTimer")
 
-[node name="Run" parent="." unique_id=1167838480 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
-visible = false
+[node name="Run" parent="PlayerTurnButtons" unique_id=1167838480 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.48000002
 anchor_top = 0.734
@@ -166,16 +179,16 @@ anchor_right = 0.68
 anchor_bottom = 0.97900003
 offset_left = 0.39996338
 offset_top = 0.27996826
-offset_right = 0.4000244
-offset_bottom = -0.32006836
+offset_right = 91.3999
+offset_bottom = 54.47998
 focus_neighbor_top = NodePath("../Item")
 focus_neighbor_bottom = NodePath("../Attack")
-texture_normal = SubResource("AtlasTexture_qmv0h")
+texture_normal = SubResource("AtlasTexture_asmm2")
 action = 3
-timer = NodePath("../BattleButtonTimer")
+timer = NodePath("../../BattleButtonTimer")
 
-[node name="RightButton" type="TextureButton" parent="." unique_id=122717818]
-visible = false
+[node name="RightButton" type="TextureButton" parent="PlayerTurnButtons" unique_id=122717818]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.794
 anchor_right = 1.0
@@ -185,13 +198,11 @@ grow_vertical = 2
 texture_normal = ExtResource("9_jpepm")
 stretch_mode = 0
 
-[node name="LeftButton" type="TextureButton" parent="." unique_id=301921486]
-visible = false
+[node name="LeftButton" type="TextureButton" parent="PlayerTurnButtons" unique_id=301921486]
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.20500001
 anchor_bottom = 1.0
-offset_left = -2.0
-offset_right = -0.08013916
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("9_jpepm")
@@ -200,7 +211,15 @@ flip_h = true
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
-[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
-[connection signal="pressed" from="Run" to="." method="_on_run_pressed"]
-[connection signal="mouse_entered" from="RightButton" to="." method="_on_right_button_mouse_entered"]
-[connection signal="mouse_entered" from="LeftButton" to="." method="_on_left_button_mouse_entered"]
+[node name="CameraPos" type="Node3D" parent="." unique_id=1609461253]
+
+[node name="PlayerTurn" type="Marker3D" parent="CameraPos" unique_id=1183601858]
+transform = Transform3D(0.84435004, -0.3752377, 0.3824523, -1.4901161e-08, 0.7138073, 0.70034206, -0.53579205, -0.59133387, 0.6027033, 1.9793141, 6.0156455, 3.9731593)
+
+[node name="PlayerAttack" type="Marker3D" parent="CameraPos" unique_id=832427551]
+transform = Transform3D(0.97778326, -0.16174683, 0.1333338, 0, 0.63607824, 0.77162445, -0.20961857, -0.7544816, 0.6219466, 0.053872243, 5.035932, 1.9513838)
+
+[connection signal="pressed" from="PlayerTurnButtons/Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="PlayerTurnButtons/Run" to="." method="_on_run_pressed"]
+[connection signal="mouse_entered" from="PlayerTurnButtons/RightButton" to="." method="_on_right_button_mouse_entered"]
+[connection signal="mouse_entered" from="PlayerTurnButtons/LeftButton" to="." method="_on_left_button_mouse_entered"]

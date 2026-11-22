@@ -1,6 +1,7 @@
 extends Node
 var Main : Main
 
+var player_stats := StatHandler.new()
 var is_talking := false
 var is_menus := false
 var stopped : bool :

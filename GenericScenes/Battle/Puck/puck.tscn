@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bhueuxm7nlpes"]
+
+[ext_resource type="PackedScene" uid="uid://cguny1sj6ufy" path="res://textures/GenericModels/Combat/Puck/puck.glb" id="1_gq6q6"]
+[ext_resource type="Script" uid="uid://mabs7nxpyxi0" path="res://GenericScenes/Battle/Puck/puck.gd" id="1_nmv3s"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nmv3s"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nmv3s"]
+height = 0.03125
+radius = 0.125
+
+[node name="Puck" type="RigidBody3D" unique_id=1640887283 groups=["puck"]]
+collision_layer = 8
+collision_mask = 8
+physics_material_override = SubResource("PhysicsMaterial_nmv3s")
+script = ExtResource("1_nmv3s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1180780818]
+shape = SubResource("CylinderShape3D_nmv3s")
+
+[node name="puck" parent="." unique_id=1283184005 instance=ExtResource("1_gq6q6")]

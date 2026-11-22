@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://spdusvypm6pm"]
 
-[ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/CombatButtons.png" id="1_nrnyi"]
+[ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/Combat/CombatButtons.png" id="1_nrnyi"]
 [ext_resource type="Script" uid="uid://vmm25sg7k0ub" path="res://GenericScenes/Battle/battle_button.gd" id="2_261x5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5p183"]

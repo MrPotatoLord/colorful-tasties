@@ -18,4 +18,5 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="Title" parent="UI" unique_id=1759156880 instance=ExtResource("2_rklc2")]
+visible = false
 layout_mode = 1

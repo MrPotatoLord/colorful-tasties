@@ -17,7 +17,8 @@ var player_stats : StatHandler
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GM.Main = self
-	player_stats = StatHandler.new()
+	player_stats = GM.player_stats
+	begin_game()
 	
 
 

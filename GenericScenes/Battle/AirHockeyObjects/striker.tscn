@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cvf8sqvsam7fl"]
+
+[ext_resource type="PackedScene" uid="uid://crwvxgmc2w60b" path="res://textures/GenericModels/Combat/striker.blend" id="1_xv8bh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lwwg5"]
+height = 0.09057617
+radius = 0.122558594
+
+[node name="Striker" type="RigidBody3D" unique_id=1808922837 groups=["striker"]]
+collision_layer = 8
+collision_mask = 8
+
+[node name="striker" parent="." unique_id=1896954963 instance=ExtResource("1_xv8bh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=611140057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027954102, 0)
+shape = SubResource("CylinderShape3D_lwwg5")

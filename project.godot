@@ -101,6 +101,9 @@ folder_colors={
 [global_group]
 
 menu_buttons=""
+striker=""
+enemy_puckhole=""
+puck=""
 
 [input]
 
@@ -141,6 +144,7 @@ dialogic_default_action={
 3d_physics/layer_1="Characters"
 3d_physics/layer_2="Environment"
 3d_physics/layer_3="Interact"
+3d_physics/layer_4="AirHockey"
 
 [physics]
 
