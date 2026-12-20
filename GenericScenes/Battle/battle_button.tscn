@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/Combat/CombatButtons.png" id="1_nrnyi"]
 [ext_resource type="Script" uid="uid://vmm25sg7k0ub" path="res://GenericScenes/Battle/battle_button.gd" id="2_261x5"]
+[ext_resource type="Script" uid="uid://3is31k0cms00" path="res://GenericScenes/atlas_animatable.gd" id="3_261x5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5p183"]
 resource_local_to_scene = true
@@ -12,8 +13,13 @@ region = Rect2(10.277866, 29.0145, 99.35492, 64.015854)
 offset_right = 432.0
 offset_bottom = 297.0
 texture_normal = SubResource("AtlasTexture_5p183")
-stretch_mode = 0
+stretch_mode = 5
 script = ExtResource("2_261x5")
+
+[node name="AtlasAnimatable" type="Node" parent="." unique_id=2136228060]
+script = ExtResource("3_261x5")
+frames = 3
+metadata/_custom_type_script = "uid://3is31k0cms00"
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]

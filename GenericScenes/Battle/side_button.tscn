@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://clilrfnjpef8u"]
+
+[ext_resource type="Texture2D" uid="uid://jmynnalrmb3y" path="res://textures/GenericModels/Combat/combat_side.png" id="1_law66"]
+[ext_resource type="Script" uid="uid://3is31k0cms00" path="res://GenericScenes/atlas_animatable.gd" id="2_48an5"]
+[ext_resource type="Script" uid="uid://xqqwmcx2s6me" path="res://GenericScenes/Battle/side_button.gd" id="2_f7mhb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48an5"]
+atlas = ExtResource("1_law66")
+
+[node name="SideButton" type="TextureButton" unique_id=1338971096]
+anchors_preset = -1
+anchor_left = 0.794
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_48an5")
+stretch_mode = 0
+script = ExtResource("2_f7mhb")
+
+[node name="AtlasAnimatable" type="Node" parent="." unique_id=1970369323]
+script = ExtResource("2_48an5")
+frames = 3
+metadata/_custom_type_script = "uid://3is31k0cms00"

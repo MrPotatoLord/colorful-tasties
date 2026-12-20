@@ -32,9 +32,7 @@ func play(x: String) -> void:
 	return
 
 func animation_finished(anim_name: String) -> void:
-	owner.end_player_attack()
-	if flipfail == true:
-		queue_free()
+	owner.fail_input()
 		
 func glide() -> void:
 	play("Idle")
@@ -45,6 +43,6 @@ func glide() -> void:
 
 func collided(body: Node3D):
 	if state == States.GLIDE and (body.is_in_group("enemy_puckhole") or body.is_in_group("puck")):
-		owner.damage_enemy()
+		GM.current_battle.damage_enemy()
 		queue_free()
 	print(body)

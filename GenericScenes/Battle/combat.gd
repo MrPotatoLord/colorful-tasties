@@ -12,12 +12,14 @@ class_name Combat extends Node3D
 @onready var playerbuttons : Array[TextureButton] = [left_button, right_button, attack, cast, item, run]
 
 #Camera and camera poistions
-@onready var camera : Camera3D = $Camera3D
 @onready var pos_player : Marker3D = $CameraPos/PlayerTurn
 @onready var pos_player_attack : Marker3D = $CameraPos/PlayerAttack
+@onready var pos_enemy : Marker3D = $CameraPos/EnemyInspect
 @onready var current_pos : Marker3D = pos_player
+@onready var camera : Camera3D = $Camera3D
 
 @onready var table3d : Area3D = $Table/Area3D
+@onready var marker: Marker3D = $Table/Marker3D
 
 enum turns {
 PLAYER,
@@ -33,10 +35,6 @@ var turn_number : int = 0
 var enemy_stats : StatHandler 
 var enemy_ai : AirHAI
 
-var puck_scene: PackedScene = preload("uid://bhueuxm7nlpes")
-@onready var marker: Marker3D = $Table/Marker3D
-var pucky: Puck
-
 
 func update_turn() -> void:
 	match current_turn:
@@ -48,40 +46,12 @@ func update_turn() -> void:
 			start_player_attack()
 
 
-func _process(delta: float) -> void:
-	if current_turn == turns.PLAYER_ATTACK:
-		current_pos = pos_player_attack
-		if Input.is_action_just_pressed("close") and pucky.frame < 0.5:
-			pucky.queue_free()
-			current_turn = turns.PLAYER
-			update_turn()
-			return
-		if Input.is_action_just_pressed("interact"):
-			var framevang = pucky.frame - 1.175
-			if absf(framevang) < 0.01:
-				player_pucked(0, signf(framevang))
-			elif absf(framevang) < 0.03:
-				player_pucked(1, signf(framevang))
-			elif absf(framevang) < 0.10:
-				player_pucked(2, signf(framevang))
-
-func player_pucked(level: int, mult: float):
-	AirHManager.show_texture(level, camera.unproject_position(pucky.global_position))
-	pucky.flipfail = false
-	pucky.force = Vector3(0, 0, -3)
-	pucky.glide()
-	return
 			
 #Player attack
 func start_player_attack():
-	pucky = puck_scene.instantiate()
-	pucky.state = Puck.States.FLIP
-	pucky.global_position = marker.global_position
-	table3d.body_entered.connect(pucky.collided)
-	add_child(pucky)
-	pucky.owner = self
-	
-	#1.18
+	var attack = PlayerPuckAttack.new()
+	add_child(attack)
+	attack.owner = self
 
 func end_player_attack():
 	current_turn = turns.ENEMY
@@ -89,6 +59,7 @@ func end_player_attack():
 
 #Player optons turn shit balls man
 func start_player_turn() -> void:
+	current_turn = turns.PLAYER
 	for btn : TextureButton in playerbuttons:
 		btn.show()
 	attack.grab_focus()
@@ -123,13 +94,10 @@ func damage_player(dmg: int) -> void:
 func damage_enemy() -> void:
 	enemy_stats.take_damage(5)
 
-func camera_lerp(pos: Node3D):
-	camera.transform = lerp(camera.transform, pos.transform, 0.1)
-
 
 func _ready() -> void:
+	GM.current_battle = self
 	$Camera3D.make_current()
-	attack.grab_focus()
 	if not encounter:
 		encounter = Encounter.new()
 		encounter_ready()
@@ -160,3 +128,11 @@ func _on_left_button_mouse_entered() -> void:
 
 func _on_run_pressed() -> void:
 	GM.Main.end_battle()
+
+
+func _on_left_button_pressed() -> void:
+	current_pos = pos_player
+
+
+func _on_right_button_pressed() -> void:
+	current_pos = pos_enemy
