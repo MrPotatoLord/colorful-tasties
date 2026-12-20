@@ -28,11 +28,11 @@ uniform float wave_frequency = 2.0;
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 
-    float wave1 = sin(VERTEX.x * wave_frequency + TIME * wave_speed);
-    float wave2 = cos(VERTEX.z * wave_frequency + TIME * (wave_speed * 0.8));
-    
-    // Add the combined waves to the Y position of the vertex
-    VERTEX.y += (wave1 + wave2) * wave_height;
+	float wave1 = sin(VERTEX.x * wave_frequency + TIME * wave_speed);
+	float wave2 = cos(VERTEX.z * wave_frequency + TIME * (wave_speed * 0.8));
+	
+	// Add the combined waves to the Y position of the vertex
+	VERTEX.y += (wave1 + wave2) * wave_height;
 }
 
 void fragment() {

@@ -47,7 +47,6 @@ metadata/_custom_type_script = "uid://b07kgy3jr5fg1"
 
 [sub_resource type="Resource" id="Resource_qdju1"]
 script = ExtResource("7_6ujg5")
-sprite = ExtResource("8_n7f1q")
 stats = SubResource("Resource_heuww")
 level = ExtResource("6_of3s1")
 metadata/_custom_type_script = "uid://nnj54g06gaps"
