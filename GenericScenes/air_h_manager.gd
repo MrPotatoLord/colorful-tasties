@@ -7,8 +7,8 @@ func start_string(name: String) -> void:
 	
 func start_res(data: Encounter) -> void:
 	GM.Main.add_battle(data.level)
-	GM.Main.current_battle.encounter = data
-	GM.Main.current_battle.encounter_ready()
+	GM.current_battle.encounter = data
+	GM.current_battle.encounter_ready()
 
 func show_texture(qu: int, pos: Vector2):
 	var text_ure = TextureRect.new()
