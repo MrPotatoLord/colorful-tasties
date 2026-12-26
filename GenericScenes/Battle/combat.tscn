@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bp58hrnsp6g2w" path="res://GenericScenes/Battle/camera_3d.tscn" id="8_4h4yj"]
 [ext_resource type="Texture2D" uid="uid://cmrnjdixphas" path="res://textures/GenericModels/Combat/CombatButtons.png" id="8_gpbr6"]
 [ext_resource type="PackedScene" uid="uid://clilrfnjpef8u" path="res://GenericScenes/Battle/side_button.tscn" id="11_4h4yj"]
+[ext_resource type="Texture2D" uid="uid://ntao24smh6gl" path="res://textures/GenericModels/Combat/UI/attribute_icon_back.png" id="11_qmv0h"]
+[ext_resource type="Texture2D" uid="uid://pl1xkki6h5dy" path="res://textures/GenericModels/Combat/UI/attribute_sheet.png" id="12_asmm2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4akrv"]
 albedo_texture = ExtResource("2_c1njc")
@@ -108,6 +110,7 @@ gizmo_extents = 0.92
 
 [node name="Camera3D" parent="." unique_id=742509821 instance=ExtResource("8_4h4yj")]
 transform = Transform3D(0.84435, -0.37523773, 0.38245222, 0, 0.7138073, 0.7003422, -0.535792, -0.5913339, 0.60270315, 1.9793144, 6.0156455, 3.9731593)
+environment = SubResource("Environment_4akrv")
 
 [node name="BattleButtonTimer" type="Timer" parent="." unique_id=452808088]
 wait_time = 0.2
@@ -121,76 +124,115 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Attack" parent="PlayerTurnButtons" unique_id=216307884 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+[node name="Actions" type="Control" parent="PlayerTurnButtons" unique_id=304289500]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 2
+
+[node name="Attack" parent="PlayerTurnButtons/Actions" unique_id=216307884 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.40441668
-anchor_top = 0.14311111
-anchor_right = 0.60441667
-anchor_bottom = 0.3881111
+anchor_left = 0.36639586
+anchor_top = 0.0857037
+anchor_right = 0.5663958
+anchor_bottom = 0.3307037
 offset_left = -0.4800415
-offset_top = 0.43999958
-offset_right = -39.47998
-offset_bottom = -10.160004
+offset_top = 0.44000244
+offset_right = 90.5199
+offset_bottom = 54.639984
 focus_neighbor_top = NodePath("../Run")
 focus_neighbor_bottom = NodePath("../Cast")
 texture_normal = SubResource("AtlasTexture_4h4yj")
-timer = NodePath("../../BattleButtonTimer")
+timer = NodePath("../../../BattleButtonTimer")
 metadata/_edit_use_anchors_ = true
 
-[node name="Cast" parent="PlayerTurnButtons" unique_id=903189435 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+[node name="Cast" parent="PlayerTurnButtons/Actions" unique_id=903189435 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4940209
 anchor_top = 0.34492594
 anchor_right = 0.69402087
 anchor_bottom = 0.588926
-offset_left = 0.4798584
-offset_top = -0.52001953
-offset_right = -40.52002
-offset_bottom = -19.04004
+offset_left = -40.52014
+offset_top = -45.52002
+offset_right = 50.47998
+offset_bottom = 8.71991
 focus_neighbor_top = NodePath("../Attack")
 focus_neighbor_bottom = NodePath("../Item")
 texture_normal = SubResource("AtlasTexture_r6sv8")
 action = 1
-timer = NodePath("../../BattleButtonTimer")
-metadata/_edit_use_anchors_ = true
+timer = NodePath("../../../BattleButtonTimer")
 
-[node name="Item" parent="PlayerTurnButtons" unique_id=1463515226 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+[node name="Item" parent="PlayerTurnButtons/Actions" unique_id=1463515226 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5086459
 anchor_top = 0.56296295
 anchor_right = 0.7086459
 anchor_bottom = 0.798963
-offset_left = -0.60009766
-offset_top = -9.0
-offset_right = -23.600098
-offset_bottom = -39.880066
+offset_left = 1.3999023
+offset_top = -35.0
+offset_right = 92.400024
+offset_bottom = 19.56012
 focus_neighbor_top = NodePath("../Cast")
 focus_neighbor_bottom = NodePath("../Run")
 texture_normal = SubResource("AtlasTexture_qmv0h")
 action = 2
-timer = NodePath("../../BattleButtonTimer")
-metadata/_edit_use_anchors_ = true
+timer = NodePath("../../../BattleButtonTimer")
 
-[node name="Run" parent="PlayerTurnButtons" unique_id=1167838480 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
+[node name="Run" parent="PlayerTurnButtons/Actions" unique_id=1167838480 node_paths=PackedStringArray("timer") instance=ExtResource("7_0fumf")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.4622917
-anchor_top = 0.721963
-anchor_right = 0.66229165
-anchor_bottom = 0.96696305
+anchor_left = 0.45135418
+anchor_top = 0.734
+anchor_right = 0.65135413
+anchor_bottom = 0.9790001
 offset_left = 0.39996338
 offset_top = 0.27996826
-offset_right = -9.599976
-offset_bottom = -5.3200684
+offset_right = 91.400024
+offset_bottom = 54.47998
 focus_neighbor_top = NodePath("../Item")
 focus_neighbor_bottom = NodePath("../Attack")
 texture_normal = SubResource("AtlasTexture_asmm2")
 action = 3
-timer = NodePath("../../BattleButtonTimer")
+timer = NodePath("../../../BattleButtonTimer")
 metadata/_edit_use_anchors_ = true
+
+[node name="EnemyAttributes" type="Control" parent="PlayerTurnButtons" unique_id=916456061]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="TextureButton" type="TextureButton" parent="PlayerTurnButtons/EnemyAttributes" unique_id=1731163167]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 7.4570003
+anchor_bottom = 3.8910003
+offset_left = 1350.0
+offset_top = 522.0
+offset_right = 1344.72
+offset_bottom = 521.36
+texture_normal = ExtResource("11_qmv0h")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerTurnButtons/EnemyAttributes" unique_id=1403493279]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 477.0
+offset_right = 895.0
+offset_bottom = 637.0
+texture = ExtResource("12_asmm2")
 
 [node name="RightButton" parent="PlayerTurnButtons" unique_id=1338971096 instance=ExtResource("11_4h4yj")]
 layout_mode = 1
@@ -221,8 +263,8 @@ transform = Transform3D(0.97778326, -0.16174683, 0.1333338, 0, 0.63607824, 0.771
 [node name="EnemyInspect" type="Marker3D" parent="CameraPos" unique_id=938143875]
 transform = Transform3D(0.99014777, 0.019768195, 0.13862391, -0.040596344, 0.987992, 0.14907679, -0.13401236, -0.15323588, 0.97906053, 0.56758046, 4.789425, -0.7082368)
 
-[connection signal="pressed" from="PlayerTurnButtons/Attack" to="." method="_on_attack_pressed"]
-[connection signal="pressed" from="PlayerTurnButtons/Run" to="." method="_on_run_pressed"]
+[connection signal="pressed" from="PlayerTurnButtons/Actions/Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="PlayerTurnButtons/Actions/Run" to="." method="_on_run_pressed"]
 [connection signal="mouse_entered" from="PlayerTurnButtons/RightButton" to="." method="_on_right_button_mouse_entered"]
 [connection signal="pressed" from="PlayerTurnButtons/RightButton" to="." method="_on_right_button_pressed"]
 [connection signal="mouse_entered" from="PlayerTurnButtons/LeftButton" to="." method="_on_left_button_mouse_entered"]
