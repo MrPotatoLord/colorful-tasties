@@ -52,9 +52,7 @@ func replace_world(scene: PackedScene) -> Node3D:
 	return GM.current_world
 
 
-func add_battle(scene: PackedScene, destroy_world = false):
-#	if scene == null:
-#		scene = load("uid://bd6iy2lp3cbef")
+func add_battle(scene: PackedScene, encounter: Encounter = null, destroy_world := false) -> void:
 	if destroy_world and is_instance_valid(GM.current_world):
 		GM.current_world.queue_free()
 		GM.current_world = null
@@ -62,7 +60,11 @@ func add_battle(scene: PackedScene, destroy_world = false):
 		GM.current_world.process_mode = Node.PROCESS_MODE_DISABLED
 		GM.current_world.hide()
 	ui.hide()
-	GM.current_battle = add_3d(scene)
+	# Set the encounter before the battle enters the tree so its _ready() sets it up once.
+	var battle : Combat = scene.instantiate()
+	battle.encounter = encounter
+	ddd.add_child(battle)
+	GM.current_battle = battle
 
 func end_battle(new_world: PackedScene = null):
 	if GM.current_battle:

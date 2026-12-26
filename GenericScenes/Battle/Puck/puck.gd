@@ -3,6 +3,8 @@ class_name Puck extends RigidBody3D
 
 signal destroyed
 signal scored
+## The flip animation ended without the player hitting it.
+signal flip_finished
 enum States {FLIP, GLIDE}
 var state: States
 @onready var puck_node: Node3D = $puck
@@ -24,15 +26,13 @@ func _ready() -> void:
 	animation.animation_finished.connect(animation_finished)
 	body_entered.connect(collided)
 
-func _physics_process(delta: float) -> void:
-	return
-
 func play(x: String) -> void:
 	animation.play(x)
 	return
 
-func animation_finished(anim_name: String) -> void:
-	owner.fail_input()
+func animation_finished(_anim_name: String) -> void:
+	if state == States.FLIP:
+		flip_finished.emit()
 		
 func glide() -> void:
 	play("Idle")
@@ -45,4 +45,3 @@ func collided(body: Node3D):
 	if state == States.GLIDE and (body.is_in_group("enemy_puckhole") or body.is_in_group("puck")):
 		GM.current_battle.damage_enemy()
 		queue_free()
-	print(body)

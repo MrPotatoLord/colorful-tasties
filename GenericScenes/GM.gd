@@ -2,7 +2,7 @@ extends Node
 var Main : Main
 
 var current_world : Node3D
-var current_battle : Node3D
+var current_battle : Combat
 var current_ui : Control
 
 var player_stats := StatHandler.new()

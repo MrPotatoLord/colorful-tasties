@@ -124,6 +124,36 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PlayerAttribute" type="Control" parent="PlayerTurnButtons" unique_id=498047445]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="TextureButton" type="TextureButton" parent="PlayerTurnButtons/PlayerAttribute" unique_id=1766664035]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 7.4570003
+anchor_bottom = 3.8910003
+offset_left = 1350.0
+offset_top = 522.0
+offset_right = 1344.72
+offset_bottom = 521.36
+texture_normal = ExtResource("11_qmv0h")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerTurnButtons/PlayerAttribute" unique_id=1958437224]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 477.0
+offset_right = 895.0
+offset_bottom = 637.0
+texture = ExtResource("12_asmm2")
+
 [node name="Actions" type="Control" parent="PlayerTurnButtons" unique_id=304289500]
 unique_name_in_owner = true
 layout_mode = 1
@@ -262,6 +292,9 @@ transform = Transform3D(0.97778326, -0.16174683, 0.1333338, 0, 0.63607824, 0.771
 
 [node name="EnemyInspect" type="Marker3D" parent="CameraPos" unique_id=938143875]
 transform = Transform3D(0.99014777, 0.019768195, 0.13862391, -0.040596344, 0.987992, 0.14907679, -0.13401236, -0.15323588, 0.97906053, 0.56758046, 4.789425, -0.7082368)
+
+[node name="PlayerInspect" type="Marker3D" parent="CameraPos" unique_id=1739204618]
+transform = Transform3D(-0.99014777, -0.019768195, -0.13862391, -0.040596344, 0.987992, 0.14907679, 0.13401236, 0.15323588, -0.97906053, -0.5609, 4.5267, 0.5525)
 
 [connection signal="pressed" from="PlayerTurnButtons/Actions/Attack" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="PlayerTurnButtons/Actions/Run" to="." method="_on_run_pressed"]

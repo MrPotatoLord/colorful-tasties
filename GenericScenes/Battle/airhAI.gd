@@ -5,7 +5,6 @@ class_name AirHAI extends Resource
 
 func execute(combat: Combat):
 	combat.damage_player(5)
-	combat.end_enemy_turn()
 	if custom_logic:
 		# Create an instance of the built-in script in memory
 		var logic_instance = custom_logic.new()
@@ -15,3 +14,5 @@ func execute(combat: Combat):
 			logic_instance.run(combat, self)
 		else:
 			push_warning("Custom logic script is missing a 'run()' method.")
+	# Last: this starts the player's turn, so the enemy's logic must already have run.
+	combat.end_enemy_turn()
